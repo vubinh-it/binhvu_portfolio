@@ -1,0 +1,1771 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lê Vũ Bình — Portfolio Kỹ thuật số</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap"
+    rel="stylesheet"/>
+  <style>
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #f5f0e8;
+      color: #1a1a1a;
+      margin: 0
+    }
+
+    /* ── NAV ── */
+    #topnav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 40px;
+      background: rgba(245, 240, 232, .93);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(180, 160, 130, .15)
+    }
+
+    .logo-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #2d6a4f;
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px
+    }
+
+    .nav-btn {
+      padding: 8px 20px;
+      font-size: .88rem;
+      font-weight: 500;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      transition: all .2s;
+      color: #1a1a1a
+    }
+
+    .nav-btn:hover {
+      background: rgba(0, 0, 0, .07)
+    }
+
+    .nav-btn.active {
+      background: #1a1a1a;
+      color: #fff
+    }
+
+    .mail-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid #c4b89e;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color .2s
+    }
+
+    .mail-btn:hover {
+      border-color: #555
+    }
+
+    /* ── PAGE SWITCH ── */
+    .page {
+      display: none;
+      padding-top: 64px;
+      animation: fadeUp .32s ease
+    }
+
+    .page.active {
+      display: block
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px)
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: calc(100vh - 64px);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 24px 120px
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(140deg, #ceb68a 0%, #c4a06a 20%, #b8905a 38%, #cbb98a 58%, #ddd0b0 76%, #ede8d8 92%, #f5f0e8 100%)
+    }
+
+    .hero-stripe {
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 44%;
+      background: repeating-linear-gradient(-18deg, transparent, transparent 3px, rgba(170, 130, 60, .12) 3px, rgba(170, 130, 60, .12) 5px);
+      pointer-events: none
+    }
+
+    .hero-fade {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 140px;
+      background: linear-gradient(to bottom, transparent, #f5f0e8);
+      z-index: 2
+    }
+
+    .hero-dots span {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .65);
+      animation: float 5s ease-in-out infinite
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0) scale(1);
+        opacity: .65
+      }
+      50% {
+        transform: translateY(-18px) scale(1.25);
+        opacity: 1
+      }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      max-width: 800px
+    }
+
+    /* ── TAGS ── */
+    .tag {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-size: .82rem;
+      font-weight: 500
+    }
+
+    .tag-yellow {
+      background: #fef3c7;
+      color: #92400e
+    }
+
+    .tag-teal {
+      background: #b2f5ea;
+      color: #234e52
+    }
+
+    .tag-neutral {
+      background: #f0ece6;
+      color: #4a4540;
+      border: 1px solid #d4cfc8
+    }
+
+    /* ── BUTTONS ── */
+    .btn-dark {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #1a1a1a;
+      color: #fff;
+      border-radius: 999px;
+      padding: 12px 28px;
+      font-size: .88rem;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      transition: background .2s
+    }
+
+    .btn-dark:hover {
+      background: #333
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: #1a1a1a;
+      border-radius: 999px;
+      padding: 12px 28px;
+      font-size: .88rem;
+      font-weight: 500;
+      border: 1.5px solid #c4b89e;
+      cursor: pointer;
+      transition: all .2s
+    }
+
+    .btn-outline:hover {
+      border-color: #888
+    }
+
+    .btn-teal {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #b2f5ea;
+      color: #234e52;
+      border-radius: 10px;
+      padding: 10px 20px;
+      font-size: .85rem;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      transition: background .2s
+    }
+
+    .btn-teal:hover {
+      background: #81e6d9
+    }
+
+    /* ── SECTION BACKGROUNDS ── */
+    .bg-cream {
+      background: #f5f0e8
+    }
+
+    .bg-light {
+      background: #faf8f4
+    }
+
+    .bg-mist {
+      background: #edeae4
+    }
+
+    /* ── PILL BADGE ── */
+    .pill-outline {
+      display: inline-block;
+      border: 1px solid #c4b89e;
+      border-radius: 999px;
+      padding: 5px 16px;
+      font-size: .8rem;
+      color: #6b5c40
+    }
+
+    .badge {
+      display: inline-block;
+      border-radius: 6px;
+      padding: 2px 10px;
+      font-size: .72rem;
+      font-weight: 700
+    }
+
+    .badge-teal {
+      background: #b2f5ea;
+      color: #234e52
+    }
+
+    .badge-yellow {
+      background: #fde68a;
+      color: #92400e
+    }
+
+    .badge-brown {
+      background: #e8d5b7;
+      color: #6b4c2a
+    }
+
+    .badge-green {
+      background: #b7e4c7;
+      color: #1b4332
+    }
+
+    .badge-orange {
+      background: #fed7aa;
+      color: #7c2d12
+    }
+
+    .badge-stone {
+      background: #d6d3d1;
+      color: #44403c
+    }
+
+    /* ── ICON BOX ── */
+    .icon-box {
+      border-radius: 12px;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0
+    }
+
+    .ib-teal {
+      background: #b2f5ea
+    }
+
+    .ib-yellow {
+      background: #fde68a
+    }
+
+    .ib-stone {
+      background: #e7e5e4
+    }
+
+    .ib-sm {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 28px
+    }
+
+    .card-hi {
+      background: #fff;
+      border-radius: 16px;
+      padding: 28px;
+      border: 1px solid rgba(82, 183, 136, .22);
+      box-shadow: 0 2px 14px rgba(0, 0, 0, .06)
+    }
+
+    /* ── ACCORDION ROW ── */
+    .acc-row {
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px 24px;
+      cursor: pointer;
+      transition: box-shadow .2s
+    }
+
+    .acc-row:hover {
+      box-shadow: 0 2px 10px rgba(0, 0, 0, .07)
+    }
+
+    .acc-header {
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+
+    .acc-meta {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .chevron {
+      transition: transform .28s;
+      flex-shrink: 0;
+      color: #888
+    }
+
+    .chevron.open {
+      transform: rotate(180deg)
+    }
+
+    .acc-body {
+      display: none;
+      margin-top: 20px;
+      border-top: 1px solid #f0ece6;
+      padding-top: 20px
+    }
+
+    .acc-body.open {
+      display: block
+    }
+
+    .acc-section-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: .9rem;
+      margin-bottom: 6px;
+      margin-top: 16px
+    }
+
+    .acc-section-title:first-child {
+      margin-top: 0
+    }
+
+    /* ── INFO ROW ── */
+    .info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 5px 0
+    }
+
+    .info-icon {
+      color: #c77d0a;
+      flex-shrink: 0;
+      margin-top: 1px
+    }
+
+    /* ── QUOTE BOX ── */
+    .quote-box {
+      background: #fef9e7;
+      border-radius: 16px;
+      padding: 36px 40px 28px;
+      position: relative
+    }
+
+    .quote-mark {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      line-height: 1;
+      color: #c77d0a;
+      position: absolute;
+      top: 16px;
+      left: 24px
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #111;
+      color: #ccc
+    }
+
+    footer a {
+      color: #999;
+      transition: color .2s;
+      text-decoration: none
+    }
+
+    footer a:hover {
+      color: #fff
+    }
+
+    /* ── HELPERS ── */
+    .font-display {
+      font-family: 'Playfair Display', serif
+    }
+
+    .italic-accent {
+      font-family: 'Playfair Display', serif;
+      font-style: italic
+    }
+
+    .accent-amber {
+      color: #c77d0a
+    }
+
+    .accent-green {
+      color: #2d6a4f
+    }
+
+    .text-muted {
+      color: #6b6356
+    }
+
+
+    /* ── DOC VIEWER MODAL ── */
+    .doc-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, .62);
+      padding: 24px
+    }
+
+    .doc-modal.open {
+      display: flex
+    }
+
+    .doc-panel {
+      width: min(1100px, 96vw);
+      height: min(760px, 88vh);
+      background: #fff;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 20px 70px rgba(0, 0, 0, .35);
+      display: flex;
+      flex-direction: column
+    }
+
+    .doc-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: #f5f0e8;
+      border-bottom: 1px solid #e5ded2
+    }
+
+    .doc-title {
+      font-weight: 700;
+      color: #1a1a1a;
+      font-size: .95rem
+    }
+
+    .doc-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center
+    }
+
+    .doc-open, .doc-close {
+      border: none;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 600;
+      font-size: .82rem;
+      cursor: pointer
+    }
+
+    .doc-open {
+      background: #b2f5ea;
+      color: #234e52;
+      text-decoration: none
+    }
+
+    .doc-close {
+      background: #1a1a1a;
+      color: #fff
+    }
+
+    .doc-frame {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #fff
+    }
+
+    @media (max-width: 900px) {
+      #topnav {
+        padding: 12px 16px
+      }
+
+      .nav-btn {
+        padding: 7px 10px
+      }
+
+      .doc-modal {
+        padding: 10px
+      }
+
+      .doc-panel {
+        height: 90vh
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════ NAV ══════════════════════ -->
+<nav id="topnav">
+  <div style="display:flex;align-items:center;gap:10px;cursor:pointer" onclick="go('gioi-thieu')">
+    <div class="logo-circle">B</div>
+    <span style="font-weight:600;font-size:.9rem">Lê Vũ Bình</span>
+  </div>
+  <div class="nav-links">
+    <button class="nav-btn active" id="nb-gioi-thieu" onclick="go('gioi-thieu')">Giới thiệu</button>
+    <button class="nav-btn" id="nb-du-an" onclick="go('du-an')">Dự án</button>
+    <button class="nav-btn" id="nb-tong-ket" onclick="go('tong-ket')">Tổng kết</button>
+  </div>
+  <button class="mail-btn" onclick="location.href='mailto:25020040@vnu.edu.vn'">
+    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+      <rect x="2" y="4" width="20" height="16" rx="2"/>
+      <path d="m2 7 10 7 10-7"/>
+    </svg>
+  </button>
+</nav>
+
+<!-- ══════════════════════ PAGE: GIỚI THIỆU ══════════════════════ -->
+<div class="page active" id="page-gioi-thieu">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-stripe"></div>
+    <!-- floating dots -->
+    <div class="hero-dots">
+      <span style="top:18%;left:12%;width:5px;height:5px;animation-delay:0s"></span>
+      <span style="top:30%;left:78%;width:7px;height:7px;animation-delay:1.2s"></span>
+      <span style="top:55%;left:60%;width:4px;height:4px;animation-delay:2s"></span>
+      <span style="top:14%;left:48%;width:3px;height:3px;animation-delay:.5s"></span>
+      <span style="top:68%;left:22%;width:6px;height:6px;animation-delay:1.8s"></span>
+    </div>
+    <div class="hero-fade"></div>
+
+    <div class="hero-content">
+      <h1 class="font-display"
+          style="font-size:clamp(2.4rem,5vw,3.8rem);
+    font-weight:700;
+    color:#fff;
+    line-height:1.15;
+    margin-bottom:28px;
+    white-space:nowrap;">
+        Portfolio Kỹ thuật số
+        <span class="italic-accent accent-amber">Cá nhân</span>
+      </h1>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:28px">
+        <span class="tag tag-yellow">Cấu trúc dữ liệu</span>
+        <span class="tag tag-teal">Thuật toán</span>
+        <span class="tag tag-neutral">System Design</span>
+        <span class="tag tag-yellow">AI &amp; Prompt Engineering</span>
+        <span class="tag tag-teal">Quản trị dữ liệu số</span>
+      </div>
+      <p
+        style="color:rgba(255,255,255,.88);font-size:1.05rem;max-width:560px;margin:0 auto 36px;line-height:1.7;text-shadow:0 1px 3px rgba(0,0,0,.12)">
+        Không gian lưu trữ và định hình năng lực số — nơi kết nối tri thức, công nghệ và khát vọng của một kỹ sư phần
+        mềm tương lai.
+      </p>
+      <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap">
+        <button class="btn-dark" onclick="go('du-an')">Khám phá dự án &rarr;</button>
+        <button class="btn-outline" onclick="go('tong-ket')"
+                style="color:rgba(255,255,255,.9);border-color:rgba(255,255,255,.5)">Xem tổng kết
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MỤC TIÊU & ĐỊNH HƯỚNG -->
+  <section class="bg-cream" style="padding:80px 40px">
+    <div style="max-width:1100px;margin:0 auto">
+      <div style="margin-bottom:20px"><span class="pill-outline">Mục tiêu &amp; Định hướng</span></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;margin-bottom:56px">
+        <div>
+          <h2 class="font-display" style="font-size:2.4rem;font-weight:700;line-height:1.2;margin:0 0 4px">Hành trình
+            chinh phục</h2>
+          <h2 class="font-display italic-accent accent-green" style="font-size:2.4rem;line-height:1.2;margin:0">công
+            nghệ</h2>
+        </div>
+        <p style="color:#5a5248;line-height:1.75;text-align:right;padding-top:8px">
+          Tập trung phát triển toàn diện từ ngoại ngữ, chuyên môn số đến khả năng ứng dụng thực tiễn — ba trụ cột then
+          chốt cho sự nghiệp kỹ sư phần mềm chuyên nghiệp.
+        </p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px">
+        <!-- card 1 -->
+        <div class="card" style="background:#eaf6ee">
+          <div class="icon-box ib-teal ib-sm" style="margin-bottom:16px">
+            <svg width="18" height="18" fill="none" stroke="#2d6a4f" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"/>
+              <path
+                d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+          </div>
+          <span class="badge badge-teal" style="margin-bottom:12px;display:inline-block">Ngoại ngữ</span>
+          <h3 class="font-display" style="font-size:1.3rem;font-weight:600;margin:0 0 10px">Chinh phục IELTS 6.0</h3>
+          <p style="color:#4a5c4e;font-size:.88rem;line-height:1.7;margin:0">Hoàn thiện kỹ năng tiếng Anh học thuật, tạo
+            nền tảng vững chắc cho nghiên cứu và hội nhập quốc tế trong lĩnh vực công nghệ thông tin.</p>
+        </div>
+        <!-- card 2 highlight -->
+        <div class="card-hi">
+          <div class="icon-box ib-teal ib-sm" style="margin-bottom:16px">
+            <svg width="18" height="18" fill="none" stroke="#2d6a4f" stroke-width="2" viewBox="0 0 24 24">
+              <polyline points="16 18 22 12 16 6"/>
+              <polyline points="8 6 2 12 8 18"/>
+            </svg>
+          </div>
+          <span class="badge badge-teal" style="margin-bottom:12px;display:inline-block">Chuyên môn số</span>
+          <h3 class="font-display" style="font-size:1.3rem;font-weight:600;margin:0 0 10px">Làm chủ công nghệ hiện
+            đại</h3>
+          <p style="color:#4a5248;font-size:.88rem;line-height:1.7;margin:0">Nghiên cứu chuyên sâu cấu trúc dữ liệu,
+            thuật toán tối ưu và tư duy thiết kế hệ thống, hướng tới sự nghiệp kỹ sư phần mềm.</p>
+        </div>
+        <!-- card 3 -->
+        <div class="card" style="background:#f0ede8">
+          <div class="icon-box ib-teal ib-sm" style="margin-bottom:16px">
+            <svg width="18" height="18" fill="none" stroke="#2d6a4f" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 8v4l3 3"/>
+            </svg>
+          </div>
+          <span class="badge badge-teal" style="margin-bottom:12px;display:inline-block">Thực tiễn</span>
+          <h3 class="font-display" style="font-size:1.3rem;font-weight:600;margin:0 0 10px">Hiện thực hóa kiến thức</h3>
+          <p style="color:#4a5248;font-size:.88rem;line-height:1.7;margin:0">Ứng dụng tư duy công nghệ vào các dự án
+            thực tế, giải quyết bài toán có tính ứng dụng cao trong đời sống và công nghiệp.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GIỚI THIỆU BẢN THÂN -->
+  <section class="bg-light" style="padding:80px 40px">
+    <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start">
+      <!-- LEFT: photo -->
+      <div>
+        <div style="margin-bottom:20px">
+          <span class="pill-outline">Giới thiệu bản thân</span>
+        </div>
+
+        <div style="
+      border-radius:20px;
+      overflow:hidden;
+      aspect-ratio:3/4;
+      max-width:400px;
+      box-shadow:0 10px 30px rgba(0,0,0,.15);
+  ">
+          <img
+            src="images/avatar.jpg"
+            alt="Lê Vũ Bình"
+            style="
+              width:100%;
+              height:100%;
+              object-fit:cover;
+              object-position:center 15%;
+              display:block;
+          "
+          >
+        </div>
+      </div>
+      <!-- RIGHT: info -->
+      <div>
+        <h2 class="font-display" style="font-size:2.1rem;font-weight:700;line-height:1.25;margin:0 0 28px">
+          Lê Vũ Bình — Sinh viên ngành Công nghệ thông tin.
+        </h2>
+        <div style="margin-bottom:32px">
+          <div class="info-row">
+            <span class="info-icon"><svg width="17" height="17" fill="none" stroke="#c77d0a" stroke-width="1.8"
+                                         viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line
+              x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21"
+                                                                                      y2="10"/></svg></span>
+            <span style="color:#4a4540">Sinh ngày 14/03/2007</span>
+          </div>
+          <div class="info-row">
+            <span class="info-icon"><svg width="17" height="17" fill="none" stroke="#c77d0a" stroke-width="1.8"
+                                         viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path
+              d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></span>
+            <span style="color:#4a4540">Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội (VNU-UET)</span>
+          </div>
+          <div class="info-row">
+            <span class="info-icon"><svg width="17" height="17" fill="none" stroke="#c77d0a" stroke-width="1.8"
+                                         viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path
+              d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+            <span style="color:#4a4540">Sinh viên năm nhất ngành Công nghệ thông tin</span>
+          </div>
+          <div class="info-row">
+            <span class="info-icon"><svg width="17" height="17" fill="none" stroke="#c77d0a" stroke-width="1.8"
+                                         viewBox="0 0 24 24"><path
+              d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+            <span
+              style="color:#4a4540">Đam mê bơi lội, cầu lông, và ngồi code — sự kết hợp giữa thể thao và công nghệ</span>
+          </div>
+        </div>
+
+        <h3 class="font-display" style="font-size:1.2rem;font-weight:600;margin:0 0 16px">Mục tiêu của Portfolio</h3>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div class="card" style="display:flex;align-items:flex-start;gap:14px;padding:18px 20px">
+            <div class="icon-box ib-yellow ib-sm">
+              <svg width="18" height="18" fill="none" stroke="#c77d0a" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="12" cy="8" r="6"/>
+                <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
+              </svg>
+            </div>
+            <div><h4 style="font-weight:600;font-size:.92rem;margin:0 0 5px">Minh chứng năng lực</h4>
+              <p style="color:#5a5248;font-size:.84rem;line-height:1.65;margin:0">Trực quan hóa toàn diện các kỹ năng số
+                đã được rèn luyện thông qua học phần Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo, khẳng định khả
+                năng vận dụng công nghệ vào thực tiễn.</p></div>
+          </div>
+          <div class="card" style="display:flex;align-items:flex-start;gap:14px;padding:18px 20px">
+            <div class="icon-box ib-yellow ib-sm">
+              <svg width="18" height="18" fill="none" stroke="#c77d0a" stroke-width="2" viewBox="0 0 24 24">
+                <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
+                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+              </svg>
+            </div>
+            <div><h4 style="font-weight:600;font-size:.92rem;margin:0 0 5px">Quản trị dữ liệu khoa học</h4>
+              <p style="color:#5a5248;font-size:.84rem;line-height:1.65;margin:0">Xây dựng hệ thống lưu trữ số chuyên
+                nghiệp, tối ưu hóa cấu trúc quản lý sản phẩm cá nhân giúp việc truy xuất, tra cứu và chia sẻ thông tin
+                trở nên hiệu quả.</p></div>
+          </div>
+          <div class="card" style="display:flex;align-items:flex-start;gap:14px;padding:18px 20px">
+            <div class="icon-box ib-yellow ib-sm">
+              <svg width="18" height="18" fill="none" stroke="#c77d0a" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </div>
+            <div><h4 style="font-weight:600;font-size:.92rem;margin:0 0 5px">Bệ phóng sự nghiệp</h4>
+              <p style="color:#5a5248;font-size:.84rem;line-height:1.65;margin:0">Kiến tạo tư duy công nghệ và xây dựng
+                hồ sơ năng lực số bài bản, tạo tiền đề vững chắc cho hành trình nghiên cứu chuyên sâu và phát triển nghề
+                nghiệp trong lĩnh vực IT.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="padding:60px 40px 24px">
+    <div style="max-width:1100px;margin:0 auto">
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;margin-bottom:40px">
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+            <div class="logo-circle">B</div>
+            <span style="color:#fff;font-weight:600">Lê Vũ Bình</span>
+          </div>
+          <p style="color:#888;font-size:.85rem;line-height:1.65">Portfolio kỹ thuật số cá nhân — Nơi lưu trữ và định
+            hình năng lực số của sinh viên CNTT VNU-UET.</p>
+        </div>
+        <div>
+          <h4 style="color:#fff;font-weight:600;margin:0 0 16px">Điều hướng</h4>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <a href="#" onclick="go('gioi-thieu');return false" style="font-size:.87rem">Giới thiệu</a>
+            <a href="#" onclick="go('du-an');return false" style="font-size:.87rem">Dự án</a>
+            <a href="#" onclick="go('tong-ket');return false" style="font-size:.87rem">Tổng kết</a>
+          </div>
+        </div>
+        <div>
+          <h4 style="color:#fff;font-weight:600;margin:0 0 16px">Liên hệ</h4>
+          <div style="display:flex;flex-direction:column;gap:8px;color:#888;font-size:.85rem">
+            <div style="display:flex;align-items:center;gap:8px">
+              <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="m2 7 10 7 10-7"/>
+              </svg>
+              25020040@vnu.edu.vn
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              Hà Nội, Việt Nam
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <rect x="2" y="7" width="20" height="14" rx="2"/>
+                <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+              </svg>
+              VNU-UET
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        style="border-top:1px solid #222;padding-top:24px;display:flex;justify-content:space-between;align-items:center">
+        <p style="color:#555;font-size:.82rem;margin:0">© 2026 Lê Vũ Bình. Tất cả quyền được bảo lưu.</p>
+        <div style="display:flex;gap:8px">
+          <a href="#" class="mail-btn" style="border-color:#333">
+            <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+            </svg>
+          </a>
+          <a href="#" class="mail-btn" style="border-color:#333">
+            <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+          </a>
+          <a href="#" class="mail-btn" style="border-color:#333">
+            <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div><!-- /page giới thiệu -->
+
+<!-- ══════════════════════ PAGE: DỰ ÁN ══════════════════════ -->
+<div class="page" id="page-du-an">
+
+  <!-- HEADER -->
+  <section class="bg-cream" style="padding:60px 40px 48px">
+    <div style="max-width:1100px;margin:0 auto">
+      <div style="margin-bottom:16px"><span class="pill-outline" style="border-color:#c4a870;color:#7a5c30">Dự án học tập</span>
+      </div>
+      <div style="max-width:680px;margin-bottom:20px">
+        <h1 class="font-display" style="font-size:clamp(2rem,4vw,3rem);font-weight:700;line-height:1.2;margin:0 0 4px">
+          Hệ thống hóa sản phẩm <span class="italic-accent accent-green">bài tập thành phần</span>
+        </h1>
+      </div>
+      <p style="color:#5a5248;max-width:560px;line-height:1.7;font-size:.95rem">
+        Nơi trưng bày chi tiết quy trình thực hiện và kết quả của 6 bài tập số cốt lõi trong học phần Nhập môn Công nghệ
+        số và Ứng dụng Trí tuệ nhân tạo.
+      </p>
+    </div>
+  </section>
+
+  <!-- ACCORDION GRID -->
+  <section class="bg-mist" style="padding:40px 40px 60px">
+    <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+
+      <!-- BÀI 1 -->
+      <div class="acc-row" id="row1" onclick="toggleAcc(1)">
+        <div class="acc-header">
+          <div class="icon-box ib-teal ib-sm">
+            <svg width="18" height="18" fill="none" stroke="#2d6a4f" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+            </svg>
+          </div>
+          <div class="acc-meta">
+            <span class="badge badge-teal">Bài 1</span>
+            <span style="color:#888;font-size:.78rem">Bài tập số 1</span>
+            <svg class="chevron" id="cv1" style="margin-left:auto" width="16" height="16" fill="none"
+                 stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </div>
+        </div>
+        <h3 style="font-weight:600;font-size:.95rem;margin:10px 0 0">Thao tác cơ bản với tệp tin và thư mục</h3>
+        <div class="acc-body" id="ab1">
+          <div class="acc-section-title" style="color:#2d6a4f">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="8" x2="12" y2="12"/>
+              <line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+            Mục tiêu bài học
+          </div>
+          <p style="color:#4a4540;font-size:.86rem;line-height:1.7;margin:0 0 4px">Thiết lập cấu trúc thư mục lưu trữ
+            tối ưu trên máy tính cá nhân và xây dựng hệ thống quy tắc đặt tên tệp tin khoa học, đồng bộ.</p>
+          <div class="acc-section-title" style="color:#c77d0a">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+            Tóm tắt quá trình thực hiện
+          </div>
+          <p style="color:#4a4540;font-size:.86rem;line-height:1.7;margin:0 0 4px">Tiến hành phân tích danh mục tài liệu
+            học tập của học kỳ. Thiết kế một sơ đồ phân cấp dạng cây (Mindmap) để phân chia dữ liệu logic theo từng môn
+            học và dự án, tránh hiện tượng trùng lặp. Áp dụng quy tắc đặt tên tệp nhất quán: viết liền không dấu, kết
+            nối bằng dấu gạch dưới (_), đính kèm mã ngày tháng và số hiệu phiên bản (V1, V2).</p>
+          <div class="acc-section-title">
+            <svg width="15" height="15" fill="none" stroke="#444" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+            </svg>
+            Sản phẩm cuối cùng
+          </div>
+          <button class="btn-teal" onclick="openDoc(event,1)" style="font-size:.84rem">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+              <polyline points="15 3 21 3 21 9"/>
+              <line x1="10" y1="14" x2="21" y2="3"/>
+            </svg>
+            Xem tài liệu trên Google Docs
+          </button>
+          <div class="acc-section-title" style="color:#2d6a4f;margin-top:16px">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            Nhìn nhận lại &amp; Bài học rút ra
+          </div>
+          <p style="color:#4a4540;font-size:.86rem;line-height:1.7;margin:0">Việc tổ chức dữ liệu ngăn nắp ngay từ đầu
+            giúp tối ưu hóa thời gian tìm kiếm tệp tin, hình thành phong cách làm việc khoa học của một kỹ sư tương
+            lai.</p>
+        </div>
+      </div>
+
+      <!-- BÀI 2 -->
+      <div class="acc-row" id="row2" onclick="toggleAcc(2)">
+        <div class="acc-header">
+          <div class="icon-box ib-yellow ib-sm">
+            <svg width="18" height="18" fill="none" stroke="#c77d0a" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </div>
+          <div class="acc-meta">
+            <span class="badge badge-yellow">Bài 2</span>
+            <span style="color:#888;font-size:.78rem">Bài tập số 2</span>
+            <svg class="chevron" id="cv2" style="margin-left:auto" width="16" height="16" fill="none"
+                 stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </div>
+        </div>
+        <h3 style="font-weight:600;font-size:.95rem;margin:10px 0 0">Tìm kiếm và đánh giá thông tin học thuật</h3>
+        <div class="acc-body" id="ab2">
+          <div class="acc-section-title" style="color:#2d6a4f">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="8" x2="12" y2="12"/>
+              <line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+            Mục tiêu bài học
+          </div>
+          <p style="color:#4a4540;font-size:.86rem;line-height:1.7;margin:0 0 4px">Sử dụng thành thạo các toán tử tìm
+            kiếm nâng cao trên internet và xây dựng tư duy sàng lọc, đánh giá độ tin cậy của các nguồn tài liệu học
+            thuật.</p>
+          <div class="acc-section-title" style="color:#c77d0a">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+            Tóm tắt quá trình thực hiện
+          </div>
+          <p style="color:#4a4540;font-size:.86rem;line-height:1.7;margin:0 0 4px">Thực hiện các truy vấn chuyên sâu về
+            chuyên ngành điều khiển bằng cách kết hợp linh hoạt các toán tử nâng cao như site:, filetype:, intitle:, và
+            dấu ngoặc kép "". Sau khi trích xuất tài liệu, tiến hành lập bảng thẩm định nguồn tin dựa trên các tiêu chí
+            khoa học (như tác giả, nhà xuất bản, tính cập nhật).</p>
+          <div class="acc-section-title">
+            <svg width="15" height="15" fill="none" stroke="#444" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+            </svg>
+            Sản phẩm cuối cùng
+          </div>
+          <button class="btn-teal" onclick="openDoc(event,2)" style="font-size:.84rem">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+              <polyline points="15 3 21 3 21 9"/>
+              <line x1="10" y1="14" x2="21" y2="3"/>
+            </svg>
+            Xem tài liệu trên Google Docs
+          </button>
+          <div class="acc-section-title" style="color:#2d6a4f;margin-top:16px">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            Nhìn nhận lại &amp; Bài học rút ra
+          </div>
+          <p style="color:#4a4540;font-size:.86rem;line-height:1.7;margin:0">Kỹ năng này giúp loại bỏ hoàn toàn các
+            nguồn thông tin rác, đảm bảo tính chính xác và chất lượng học thuật cho các bài nghiên cứu cá nhân.</p>
+        </div>
+      </div>
+
+      <!-- BÀI 3 -->
+      <div class="acc-row" id="row3" onclick="toggleAcc(3)">
+        <div class="acc-header">
+          <div class="icon-box ib-stone ib-sm">
+            <svg width="18" height="18" fill="none" stroke="#6b5c40" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <path d="M9 9h6M9 12h6M9 15h4"/>
+            </svg>
+          </div>
+          <div class="acc-meta">
+            <span class="badge badge-brown">Bài 3</span>
+            <span style="color:#888;font-size:.78rem">Bài tập số 3</span>
+            <svg class="chevron" id="cv3" style="margin-left:auto" width="16" height="16" fill="none"
+                 stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </div>
+        </div>
+        <h3 style="font-weight:600;font-size:.95rem;margin:10px 0 0">Viết Prompt hiệu quả cho các tác vụ học tập</h3>
+        <div class="acc-body" id="ab3">
+          <div class="acc-section-title" style="color:#2d6a4f">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="8" x2="12" y2="12"/>
+              <line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+            Mục tiêu bài học
+          </div>
+          <p style="color:#4a4540;font-size:.86rem;line-height:1.7;margin:0 0 4px">Khai thác và ứng dụng thành thạo các
+            kỹ thuật Prompt Engineering nâng cao để tối ưu hóa năng lực hỗ trợ từ trí tuệ nhân tạo (AI).</p>
+          <div class="acc-section-title" style="color:#c77d0a">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+            Tóm tắt quá trình thực hiện
+          </div>
+          <p style="color:#4a4540;font-size:.86rem;line-height:1.7;margin:0 0 4px">Thực hiện bài toán đối chiếu hiệu
+            năng của AI thông qua hai giai đoạn viết lệnh. Giai đoạn đầu sử dụng câu lệnh ngắn và mơ hồ. Giai đoạn hai
+            cải tiến câu lệnh theo cấu trúc chuẩn hóa, quy định rõ ràng: Vai trò (Role), Bối cảnh (Context), Nhiệm vụ
+            (Task), và Giới hạn đầu ra (Constraint).</p>
+          <div class="acc-section-title">
+            <svg width="15" height="15" fill="none" stroke="#444" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+            </svg>
+            Sản phẩm cuối cùng
+          </div>
+          <button class="btn-teal" onclick="openDoc(event,3)" style="font-size:.84rem">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+              <polyline points="15 3 21 3 21 9"/>
+              <line x1="10" y1="14" x2="21" y2="3"/>
+            </svg>
+            Xem tài liệu trên Google Docs
+          </button>
+          <div class="acc-section-title" style="color:#2d6a4f;margin-top:16px">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            Nhìn nhận lại &amp; Bài học rút ra
+          </div>
+          <p style="color:#4a4540;font-size:.86rem;line-height:1.7;margin:0">Chất lượng câu trả lời của AI phụ thuộc
+            hoàn toàn vào tư duy thiết kế câu lệnh của người dùng. Kỹ thuật này giúp biến AI thành một người trợ lý đắc
+            lực.</p>
+        </div>
+      </div>
+
+      <!-- BÀI 4 -->
+      <div class="acc-row" id="row4" onclick="toggleAcc(4)">
+        <div class="acc-header">
+          <div class="icon-box ib-teal ib-sm">
+            <svg width="18" height="18" fill="none" stroke="#2d6a4f" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <div class="acc-meta">
+            <span class="badge badge-green">Bài 4</span>
+            <span style="color:#888;font-size:.78rem">Bài tập số 4</span>
+            <svg class="chevron" id="cv4" style="margin-left:auto" width="16" height="16" fill="none"
+                 stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </div>
+        </div>
+        <h3 style="font-weight:600;font-size:.95rem;margin:10px 0 0">Sử dụng công cụ hợp tác trực tuyến cho dự án
+          nhóm</h3>
+        <div class="acc-body" id="ab4">
+          <div class="acc-section-title" style="color:#2d6a4f">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="8" x2="12" y2="12"/>
+              <line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+            Mục tiêu bài học
+          </div>
+          <p style="color:#4a4540;font-size:.86rem;line-height:1.7;margin:0 0 4px">Làm chủ các nền tảng quản trị dự án
+            trực tuyến để phối hợp làm việc nhóm, phân chia công việc và theo dõi tiến độ một cách khoa học.</p>
+          <div class="acc-section-title" style="color:#c77d0a">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+            Tóm tắt quá trình thực hiện
+          </div>
+          <p style="color:#4a4540;font-size:.86rem;line-height:1.7;margin:0 0 4px">Sử dụng mô hình quản lý trực quan
+            Kanban trên không gian làm việc số. Tiến hành bẻ nhỏ dự án lớn thành các đầu việc (Tasks), phân công người
+            chịu trách nhiệm, thiết lập mức độ ưu tiên và cài đặt thời hạn hoàn thành (Deadline) nghiêm ngặt cho từng
+            công đoạn.</p>
+          <div class="acc-section-title">
+            <svg width="15" height="15" fill="none" stroke="#444" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+            </svg>
+            Sản phẩm cuối cùng
+          </div>
+          <button class="btn-teal" onclick="openDoc(event,4)" style="font-size:.84rem">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+              <polyline points="15 3 21 3 21 9"/>
+              <line x1="10" y1="14" x2="21" y2="3"/>
+            </svg>
+            Xem tài liệu trên Google Docs
+          </button>
+          <div class="acc-section-title" style="color:#2d6a4f;margin-top:16px">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            Nhìn nhận lại &amp; Bài học rút ra
+          </div>
+          <p style="color:#4a4540;font-size:.86rem;line-height:1.7;margin:0">Công cụ trực tuyến giúp tối ưu hóa hiệu
+            suất làm việc tập thể, tăng tính minh bạch trong phân công và nâng cao tinh thần trách nhiệm cá nhân.</p>
+        </div>
+      </div>
+
+      <!-- BÀI 5 -->
+      <div class="acc-row" id="row5" onclick="toggleAcc(5)">
+        <div class="acc-header">
+          <div class="icon-box ib-yellow ib-sm">
+            <svg width="18" height="18" fill="none" stroke="#c77d0a" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <circle cx="8.5" cy="8.5" r="1.5"/>
+              <polyline points="21 15 16 10 5 21"/>
+            </svg>
+          </div>
+          <div class="acc-meta">
+            <span class="badge badge-orange">Bài 5</span>
+            <span style="color:#888;font-size:.78rem">Bài tập số 5</span>
+            <svg class="chevron" id="cv5" style="margin-left:auto" width="16" height="16" fill="none"
+                 stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </div>
+        </div>
+        <h3 style="font-weight:600;font-size:.95rem;margin:10px 0 0">Sử dụng AI tạo sinh để hỗ trợ sáng tạo nội
+          dung</h3>
+        <div class="acc-body" id="ab5">
+          <div class="acc-section-title" style="color:#2d6a4f">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="8" x2="12" y2="12"/>
+              <line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+            Mục tiêu bài học
+          </div>
+          <p style="color:#4a4540;font-size:.86rem;line-height:1.7;margin:0 0 4px">Kết hợp các công cụ AI tạo sinh
+            (Generative AI) để hỗ trợ xây dựng và thiết kế các sản phẩm truyền thông số hoàn thiện, có tính thẩm mỹ và
+            chuyên nghiệp.</p>
+          <div class="acc-section-title" style="color:#c77d0a">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+            Tóm tắt quá trình thực hiện
+          </div>
+          <p style="color:#4a4540;font-size:.86rem;line-height:1.7;margin:0 0 4px">Lên ý tưởng nội dung cho một sản phẩm
+            truyền thông học thuật. Sử dụng AI tạo văn bản để tinh chỉnh kịch bản, kết hợp với các mô hình chuyển đổi
+            văn bản thành hình ảnh (Text-to-Image) để sản xuất các ấn phẩm đồ họa độc đáo. Cuối cùng, thực hiện biên
+            tập, chỉnh sửa thủ công để đảm bảo sản phẩm đạt chuẩn thẩm mỹ kỹ thuật.</p>
+          <div class="acc-section-title">
+            <svg width="15" height="15" fill="none" stroke="#444" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+            </svg>
+            Sản phẩm cuối cùng
+          </div>
+          <button class="btn-teal" onclick="openDoc(event,5)" style="font-size:.84rem">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+              <polyline points="15 3 21 3 21 9"/>
+              <line x1="10" y1="14" x2="21" y2="3"/>
+            </svg>
+            Xem tài liệu trên Google Docs
+          </button>
+          <div class="acc-section-title" style="color:#2d6a4f;margin-top:16px">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            Nhìn nhận lại &amp; Bài học rút ra
+          </div>
+          <p style="color:#4a4540;font-size:.86rem;line-height:1.7;margin:0">AI là một trợ lý tuyệt vời giúp hiện thực
+            hóa ý tưởng nhanh chóng, tuy nhiên khâu kiểm định và tư duy thẩm mỹ của con người mới là yếu tố quyết định
+            giá trị cốt lõi của tác phẩm.</p>
+        </div>
+      </div>
+
+      <!-- BÀI 6 -->
+      <div class="acc-row" id="row6" onclick="toggleAcc(6)">
+        <div class="acc-header">
+          <div class="icon-box ib-stone ib-sm">
+            <svg width="18" height="18" fill="none" stroke="#6b5c40" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <div class="acc-meta">
+            <span class="badge badge-stone">Bài 6</span>
+            <span style="color:#888;font-size:.78rem">Bài tập số 6</span>
+            <svg class="chevron" id="cv6" style="margin-left:auto" width="16" height="16" fill="none"
+                 stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </div>
+        </div>
+        <h3 style="font-weight:600;font-size:.95rem;margin:10px 0 0">Sử dụng AI có trách nhiệm trong học tập và nghiên
+          cứu</h3>
+        <div class="acc-body" id="ab6">
+          <div class="acc-section-title" style="color:#2d6a4f">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="8" x2="12" y2="12"/>
+              <line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+            Mục tiêu bài học
+          </div>
+          <p style="color:#4a4540;font-size:.86rem;line-height:1.7;margin:0 0 4px">Nhận thức sâu sắc về đạo đức công
+            nghệ và xây dựng bộ nguyên tắc ứng xử cá nhân khi tương tác với AI trong môi trường học thuật nhằm bảo vệ
+            tính liêm chính.</p>
+          <div class="acc-section-title" style="color:#c77d0a">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+            Tóm tắt quá trình thực hiện
+          </div>
+          <p style="color:#4a4540;font-size:.86rem;line-height:1.7;margin:0 0 4px">Nghiên cứu các rủi ro của việc lạm
+            dụng AI (đạo văn, rò rỉ dữ liệu, hiện tượng ảo tưởng thông tin của AI). Từ đó, tự lập luận phản biện để
+            thiết lập nên hệ thống các nguyên tắc ứng xử cốt lõi cho bản thân khi học tập và làm nghiên cứu khoa
+            học.</p>
+          <div class="acc-section-title">
+            <svg width="15" height="15" fill="none" stroke="#444" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+            </svg>
+            Sản phẩm cuối cùng
+          </div>
+          <button class="btn-teal" onclick="openDoc(event,6)" style="font-size:.84rem">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+              <polyline points="15 3 21 3 21 9"/>
+              <line x1="10" y1="14" x2="21" y2="3"/>
+            </svg>
+            Xem tài liệu trên Google Docs
+          </button>
+          <div class="acc-section-title" style="color:#2d6a4f;margin-top:16px">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            Nhìn nhận lại &amp; Bài học rút ra
+          </div>
+          <p style="color:#4a4540;font-size:.86rem;line-height:1.7;margin:0">Sử dụng AI có trách nhiệm giúp bảo vệ uy
+            tín học thuật cá nhân và xây dựng tư duy độc lập, không bị phụ thuộc hoàn toàn vào làn sóng công nghệ.</p>
+        </div>
+      </div>
+
+    </div><!-- /grid -->
+  </section>
+
+  <!-- FOOTER (same) -->
+  <footer style="padding:60px 40px 24px">
+    <div style="max-width:1100px;margin:0 auto">
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;margin-bottom:40px">
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+            <div class="logo-circle">B</div>
+            <span style="color:#fff;font-weight:600">Lê Vũ Bình</span>
+          </div>
+          <p style="color:#888;font-size:.85rem;line-height:1.65">Portfolio kỹ thuật số cá nhân — Nơi lưu trữ và định
+            hình năng lực số của sinh viên CNTT VNU-UET.</p>
+        </div>
+        <div>
+          <h4 style="color:#fff;font-weight:600;margin:0 0 16px">Điều hướng</h4>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <a href="#" onclick="go('gioi-thieu');return false" style="font-size:.87rem">Giới thiệu</a>
+            <a href="#" onclick="go('du-an');return false" style="font-size:.87rem">Dự án</a>
+            <a href="#" onclick="go('tong-ket');return false" style="font-size:.87rem">Tổng kết</a>
+          </div>
+        </div>
+        <div>
+          <h4 style="color:#fff;font-weight:600;margin:0 0 16px">Liên hệ</h4>
+          <div style="display:flex;flex-direction:column;gap:8px;color:#888;font-size:.85rem">
+            <div style="display:flex;align-items:center;gap:8px">
+              <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="m2 7 10 7 10-7"/>
+              </svg>
+              25020040@vnu.edu.vn
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              Hà Nội, Việt Nam
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <rect x="2" y="7" width="20" height="14" rx="2"/>
+                <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+              </svg>
+              VNU-UET
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        style="border-top:1px solid #222;padding-top:24px;display:flex;justify-content:space-between;align-items:center">
+        <p style="color:#555;font-size:.82rem;margin:0">© 2026 Lê Vũ Bình. Tất cả quyền được bảo lưu.</p>
+        <div style="display:flex;gap:8px">
+          <a href="#" class="mail-btn" style="border-color:#333">
+            <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+            </svg>
+          </a>
+          <a href="#" class="mail-btn" style="border-color:#333">
+            <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+          </a>
+          <a href="#" class="mail-btn" style="border-color:#333">
+            <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div><!-- /page du-an -->
+
+<!-- ══════════════════════ PAGE: TỔNG KẾT ══════════════════════ -->
+<div class="page" id="page-tong-ket">
+
+  <!-- HERO TỔNG KẾT -->
+  <section class="bg-cream" style="padding:64px 40px 48px">
+    <div style="max-width:900px;margin:0 auto">
+      <div style="margin-bottom:16px"><span class="pill-outline">Tổng kết</span></div>
+      <h1 class="font-display"
+          style="font-size:clamp(2rem,4.5vw,3.2rem);font-weight:700;line-height:1.2;margin:0 0 20px">
+        Tổng kết hành trình và <span class="italic-accent accent-amber">Đánh giá bản thân</span>
+      </h1>
+      <p style="color:#5a5248;max-width:580px;line-height:1.75;font-size:.96rem">
+        Sự trưởng thành năng lực số và định hướng hành trình tương lai — từ một sinh viên năm nhất đến một kỹ sư phần
+        mềm chuyên nghiệp.
+      </p>
+    </div>
+  </section>
+
+  <!-- TỔNG QUAN -->
+  <section class="bg-mist" style="padding:56px 40px">
+    <div style="max-width:900px;margin:0 auto">
+      <h2 class="font-display" style="font-size:1.7rem;font-weight:700;margin:0 0 20px">Tổng quan hành trình</h2>
+      <div style="display:flex;flex-direction:column;gap:16px;color:#4a4540;line-height:1.8;font-size:.95rem">
+        <p style="margin:0">Xây dựng Digital Portfolio không chỉ là hoàn thành một học phần, mà là cơ hội để tôi hệ
+          thống hóa tư duy và nhìn nhận rõ nét lộ trình học tập của một sinh viên năm nhất ngành Công nghệ thông tin.
+          Đây là bước đệm quan trọng giúp tôi chuyển hóa kiến thức từ lý thuyết sang các sản phẩm số thực tiễn.</p>
+        <p style="margin:0">Thông qua học kỳ này, tôi đã rèn luyện được <strong>tư duy quản trị dữ liệu khoa
+          học</strong> và làm chủ <strong>kỹ thuật Prompt Engineering</strong> nhằm tối ưu hóa sự tương tác với AI. Quan
+          trọng hơn, tôi đã thiết lập được tư duy làm việc công nghệ <strong>"trách nhiệm"</strong> — biết cách kiểm
+          chứng, phản biện và chủ động kiểm soát thay vì để công nghệ dẫn dắt.</p>
+      </div>
+
+      <h2 class="font-display" style="font-size:1.5rem;font-weight:700;margin:44px 0 20px">Giá trị cốt lõi đã đạt
+        được</h2>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px">
+        <div class="card">
+          <div class="icon-box ib-teal" style="margin-bottom:14px">
+            <svg width="20" height="20" fill="none" stroke="#2d6a4f" stroke-width="2" viewBox="0 0 24 24">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+              <polyline points="2 17 12 22 22 17"/>
+              <polyline points="2 12 12 17 22 12"/>
+            </svg>
+          </div>
+          <h3 style="font-size:.95rem;font-weight:600;margin:0 0 8px">Tư duy quản trị dữ liệu</h3>
+          <p style="color:#5a5248;font-size:.83rem;line-height:1.65;margin:0">Rèn luyện khả năng tổ chức và quản lý
+            thông tin khoa học, xây dựng hệ thống lưu trữ số chuyên nghiệp phục vụ học tập và nghiên cứu lâu dài.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box ib-yellow" style="margin-bottom:14px">
+            <svg width="20" height="20" fill="none" stroke="#c77d0a" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="3"/>
+              <path
+                d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/>
+            </svg>
+          </div>
+          <h3 style="font-size:.95rem;font-weight:600;margin:0 0 8px">Prompt Engineering</h3>
+          <p style="color:#5a5248;font-size:.83rem;line-height:1.65;margin:0">Làm chủ kỹ thuật thiết kế câu lệnh cho AI,
+            biến trí tuệ nhân tạo thành công cụ hỗ trợ đắc lực trong học tập và giải quyết vấn đề.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box ib-stone" style="margin-bottom:14px">
+            <svg width="20" height="20" fill="none" stroke="#6b5c40" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <h3 style="font-size:.95rem;font-weight:600;margin:0 0 8px">Tư duy công nghệ trách nhiệm</h3>
+          <p style="color:#5a5248;font-size:.83rem;line-height:1.65;margin:0">Thiết lập nguyên tắc ứng xử với AI: biết
+            kiểm chứng, phản biện và chủ động kiểm soát thay vì để công nghệ dẫn dắt.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box ib-teal" style="margin-bottom:14px">
+            <svg width="20" height="20" fill="none" stroke="#2d6a4f" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="2" y="2" width="20" height="8" rx="2"/>
+              <rect x="2" y="14" width="20" height="8" rx="2"/>
+              <line x1="6" y1="6" x2="6.01" y2="6"/>
+              <line x1="6" y1="18" x2="6.01" y2="18"/>
+            </svg>
+          </div>
+          <h3 style="font-size:.95rem;font-weight:600;margin:0 0 8px">Hệ thống lưu trữ số</h3>
+          <p style="color:#5a5248;font-size:.83rem;line-height:1.65;margin:0">Tự tay xây dựng không gian số chuyên
+            nghiệp, nơi logic công nghệ kết nối chặt chẽ với định hướng phát triển kỹ thuật cá nhân.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box ib-yellow" style="margin-bottom:14px">
+            <svg width="20" height="20" fill="none" stroke="#c77d0a" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+              <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+          </div>
+          <h3 style="font-size:.95rem;font-weight:600;margin:0 0 8px">Giải quyết vấn đề</h3>
+          <p style="color:#5a5248;font-size:.83rem;line-height:1.65;margin:0">Đối mặt với thử thách thiết kế và tối ưu
+            hóa trải nghiệm, mài giũa tính kiên trì — kỹ năng then chốt của kỹ sư tương lai.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box ib-stone" style="margin-bottom:14px">
+            <svg width="20" height="20" fill="none" stroke="#6b5c40" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <h3 style="font-size:.95rem;font-weight:600;margin:0 0 8px">Định hướng tương lai</h3>
+          <p style="color:#5a5248;font-size:.83rem;line-height:1.65;margin:0">Nền tảng vững chắc để chinh phục các hệ
+            thống tự động hóa phức tạp, không ngừng cải thiện hiệu suất trong hành trình sự nghiệp.</p>
+        </div>
+      </div>
+
+      <!-- Điểm nhấn + Vượt thách + Định hướng -->
+      <div style="display:flex;flex-direction:column;gap:12px;margin-top:20px">
+        <div class="card" style="display:flex;align-items:flex-start;gap:14px;padding:20px">
+          <div class="icon-box ib-yellow ib-sm">
+            <svg width="18" height="18" fill="none" stroke="#c77d0a" stroke-width="2" viewBox="0 0 24 24">
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+          </div>
+          <div><h4 style="font-weight:600;font-size:.92rem;margin:0 0 6px">Điểm nhấn cá nhân</h4>
+            <p style="color:#5a5248;font-size:.85rem;line-height:1.7;margin:0">Tôi đặc biệt tâm đắc với việc có thể tự
+              tay xây dựng một hệ thống lưu trữ số chuyên nghiệp, nơi logic công nghệ được kết nối chặt chẽ với định
+              hướng phát triển trong lĩnh vực kỹ thuật của bản thân.</p></div>
+        </div>
+        <div class="card" style="display:flex;align-items:flex-start;gap:14px;padding:20px">
+          <div class="icon-box ib-teal ib-sm">
+            <svg width="18" height="18" fill="none" stroke="#2d6a4f" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/>
+              <line x1="4" y1="22" x2="4" y2="15"/>
+            </svg>
+          </div>
+          <div><h4 style="font-weight:600;font-size:.92rem;margin:0 0 6px">Vượt qua thử thách</h4>
+            <p style="color:#5a5248;font-size:.85rem;line-height:1.7;margin:0">Việc đối mặt với những khó khăn trong
+              khâu thiết kế bố cục và tối ưu hóa trải nghiệm người dùng đã giúp tôi mài giũa tính kiên trì. Đây chính là
+              minh chứng cho tư duy giải quyết vấn đề — kỹ năng then chốt của một kỹ sư tương lai.</p></div>
+        </div>
+        <div class="card" style="display:flex;align-items:flex-start;gap:14px;padding:20px">
+          <div class="icon-box ib-stone ib-sm">
+            <svg width="18" height="18" fill="none" stroke="#6b5c40" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"/>
+              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+            </svg>
+          </div>
+          <div><h4 style="font-weight:600;font-size:.92rem;margin:0 0 6px">Định hướng</h4>
+            <p style="color:#5a5248;font-size:.85rem;line-height:1.7;margin:0">Những kỹ năng số đã tích lũy sẽ là nền
+              tảng vững chắc để tôi chinh phục các hệ thống tự động hóa phức tạp hơn, đồng thời không ngừng cải thiện
+              hiệu suất công việc trong hành trình sự nghiệp sắp tới.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LỜI CẢM ƠN -->
+  <section class="bg-cream" style="padding:72px 40px 80px;text-align:center">
+    <div style="max-width:780px;margin:0 auto">
+      <div
+        style="width:64px;height:64px;border-radius:50%;background:#fde68a;display:flex;align-items:center;justify-content:center;margin:0 auto 20px">
+        <svg width="26" height="26" fill="none" stroke="#c77d0a" stroke-width="2" viewBox="0 0 24 24">
+          <path
+            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+        </svg>
+      </div>
+      <h2 class="font-display" style="font-size:1.9rem;font-weight:700;margin:0 0 28px">Lời cảm ơn chân thành</h2>
+      <div class="quote-box" style="text-align:left;margin-bottom:36px">
+        <span class="quote-mark">"</span>
+        <p
+          style="font-family:'Lora',serif;font-style:italic;color:#4a4540;line-height:1.8;font-size:.95rem;margin:0;padding-left:40px;padding-top:8px">
+          Cuối cùng, em xin gửi lời cảm ơn chân thành nhất đến Thầy/Cô bộ môn "Nhập môn Công nghệ số và Ứng dụng Trí tuệ
+          nhân tạo" tại VNU. Những kiến thức thực tiễn và kỹ năng số thầy/cô truyền đạt thực sự là hành trang quý giá
+          giúp em tự tin bước vào kỷ nguyên số. Em rất biết ơn và xin kính chúc thầy/cô luôn dồi dào sức khỏe và thành
+          công!
+        </p>
+      </div>
+      <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap">
+        <button class="btn-dark" onclick="go('du-an')">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+          </svg>
+          Xem lại dự án
+        </button>
+        <button class="btn-outline" onclick="go('gioi-thieu')">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          </svg>
+          Về trang giới thiệu
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="padding:60px 40px 24px">
+    <div style="max-width:1100px;margin:0 auto">
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;margin-bottom:40px">
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+            <div class="logo-circle">B</div>
+            <span style="color:#fff;font-weight:600">Lê Vũ Bình</span>
+          </div>
+          <p style="color:#888;font-size:.85rem;line-height:1.65">Portfolio kỹ thuật số cá nhân — Nơi lưu trữ và định
+            hình năng lực số của sinh viên CNTT VNU-UET.</p>
+        </div>
+        <div>
+          <h4 style="color:#fff;font-weight:600;margin:0 0 16px">Điều hướng</h4>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <a href="#" onclick="go('gioi-thieu');return false" style="font-size:.87rem">Giới thiệu</a>
+            <a href="#" onclick="go('du-an');return false" style="font-size:.87rem">Dự án</a>
+            <a href="#" onclick="go('tong-ket');return false" style="font-size:.87rem">Tổng kết</a>
+          </div>
+        </div>
+        <div>
+          <h4 style="color:#fff;font-weight:600;margin:0 0 16px">Liên hệ</h4>
+          <div style="display:flex;flex-direction:column;gap:8px;color:#888;font-size:.85rem">
+            <div style="display:flex;align-items:center;gap:8px">
+              <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="m2 7 10 7 10-7"/>
+              </svg>
+              25020040@vnu.edu.vn
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              Hà Nội, Việt Nam
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <rect x="2" y="7" width="20" height="14" rx="2"/>
+                <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+              </svg>
+              VNU-UET
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        style="border-top:1px solid #222;padding-top:24px;display:flex;justify-content:space-between;align-items:center">
+        <p style="color:#555;font-size:.82rem;margin:0">© 2026 Lê Vũ Bình. Tất cả quyền được bảo lưu.</p>
+        <div style="display:flex;gap:8px">
+          <a href="#" class="mail-btn" style="border-color:#333">
+            <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+            </svg>
+          </a>
+          <a href="#" class="mail-btn" style="border-color:#333">
+            <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+          </a>
+          <a href="#" class="mail-btn" style="border-color:#333">
+            <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div><!-- /page tong-ket -->
+
+
+<!-- ══════════════════════ DOC VIEWER MODAL ══════════════════════ -->
+<div class="doc-modal" id="docModal" onclick="closeDoc(event)">
+  <div class="doc-panel" onclick="event.stopPropagation()">
+    <div class="doc-toolbar">
+      <div class="doc-title" id="docTitle">Tài liệu bài tập</div>
+      <div class="doc-actions">
+        <a class="doc-open" id="docOpen" href="#" target="_blank" rel="noopener">Mở tab mới</a>
+        <button class="doc-close" onclick="closeDoc()">Đóng</button>
+      </div>
+    </div>
+    <iframe class="doc-frame" id="docFrame" title="Xem tài liệu Google Docs"></iframe>
+  </div>
+</div>
+
+<script>
+  // ─── NAV ───
+  function go(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    const nb = document.getElementById('nb-' + id);
+    if (nb) nb.classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  // ─── ACCORDION (independent per card, keeping others open) ───
+  function toggleAcc(n) {
+    const body = document.getElementById('ab' + n);
+    const cv = document.getElementById('cv' + n);
+    const isOpen = body.classList.contains('open');
+    body.classList.toggle('open', !isOpen);
+    cv.classList.toggle('open', !isOpen);
+  }
+
+  // ─── GOOGLE DOCS VIEWER ───
+  const docLinks = {
+    "1": "https://docs.google.com/document/d/1W63x8uWnUpKHU7Jh_Nj6Y34OqJPLykrW/edit",
+    "2": "https://docs.google.com/document/d/15BudYd6gSQIQAD7SCvk86CFYZI-y6R8A/edit",
+    "3": "https://docs.google.com/document/d/1HDfG5bKuLqRtqIxC99gWZ-hDKO9oocD2/edit",
+    "4": "https://docs.google.com/document/d/1QmqvvXIa2KsohymEvA9kN1N-9w6-yuZP/edit",
+    "5": "https://docs.google.com/document/d/1xXn-RGWaKSxGSK--H6MeoQlf-uYgMqoZ/edit",
+    "6": "https://docs.google.com/document/d/1BGH7nTgo4ZHMHtqxoZ4cxoZ3tmHzesW6/edit"
+  };
+
+  function toPreviewUrl(url) {
+    return url.replace('/edit', '/preview');
+  }
+
+  function openDoc(event, n) {
+    if (event) event.stopPropagation();
+    const url = docLinks[n];
+    const modal = document.getElementById('docModal');
+    const frame = document.getElementById('docFrame');
+    const title = document.getElementById('docTitle');
+    const open = document.getElementById('docOpen');
+    title.textContent = 'Bài ' + n + ' — Xem tài liệu Google Docs';
+    open.href = url;
+    frame.src = toPreviewUrl(url);
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeDoc(event) {
+    if (event) event.stopPropagation();
+    const modal = document.getElementById('docModal');
+    const frame = document.getElementById('docFrame');
+    modal.classList.remove('open');
+    frame.src = '';
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeDoc();
+  });
+
+</script>
+</body>
+</html>

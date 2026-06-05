@@ -1,0 +1,539 @@
+/*! HTML5 Boilerplate v9.0.1 | MIT License | https://html5boilerplate.com/ */
+
+/* main.css 3.0.0 | MIT License | https://github.com/h5bp/main.css#readme */
+/*
+ * What follows is the result of much research on cross-browser styling.
+ * Credit left inline and big thanks to Nicolas Gallagher, Jonathan Neal,
+ * Kroc Camen, and the H5BP dev community and team.
+ */
+
+/* ==========================================================================
+   Base styles: opinionated defaults
+   ========================================================================== */
+
+html {
+  color: #222;
+  font-size: 1em;
+  line-height: 1.4;
+}
+
+/*
+ * Remove text-shadow in selection highlight:
+ * https://twitter.com/miketaylr/status/12228805301
+ *
+ * Customize the background color to match your design.
+ */
+
+::-moz-selection {
+  background: #b3d4fc;
+  text-shadow: none;
+}
+
+::selection {
+  background: #b3d4fc;
+  text-shadow: none;
+}
+
+/*
+ * A better looking default horizontal rule
+ */
+
+hr {
+  display: block;
+  height: 1px;
+  border: 0;
+  border-top: 1px solid #ccc;
+  margin: 1em 0;
+  padding: 0;
+}
+
+/*
+ * Remove the gap between audio, canvas, iframes,
+ * images, videos and the bottom of their containers:
+ * https://github.com/h5bp/html5-boilerplate/issues/440
+ */
+
+audio,
+canvas,
+iframe,
+img,
+svg,
+video {
+  vertical-align: middle;
+}
+
+/*
+ * Remove default fieldset styles.
+ */
+
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+/*
+ * Allow only vertical resizing of textareas.
+ */
+
+textarea {
+  resize: vertical;
+}
+
+/* ==========================================================================
+   Author's custom styles
+   ========================================================================== */
+
+/* ==========================================================================
+   Helper classes
+   ========================================================================== */
+
+/*
+ * Hide visually and from screen readers
+ */
+
+.hidden,
+[hidden] {
+  display: none !important;
+}
+
+/*
+ * Hide only visually, but have it available for screen readers:
+ * https://snook.ca/archives/html_and_css/hiding-content-for-accessibility
+ *
+ * 1. For long content, line feeds are not interpreted as spaces and small width
+ *    causes content to wrap 1 word per line:
+ *    https://medium.com/@jessebeach/beware-smushed-off-screen-accessible-text-5952a4c2cbfe
+ */
+
+.visually-hidden {
+  border: 0;
+  clip: rect(0, 0, 0, 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+  /* 1 */
+}
+
+/*
+ * Extends the .visually-hidden class to allow the element
+ * to be focusable when navigated to via the keyboard:
+ * https://www.drupal.org/node/897638
+ */
+
+.visually-hidden.focusable:active,
+.visually-hidden.focusable:focus {
+  clip: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  position: static;
+  white-space: inherit;
+  width: auto;
+}
+
+/*
+ * Hide visually and from screen readers, but maintain layout
+ */
+
+.invisible {
+  visibility: hidden;
+}
+
+/*
+ * Clearfix: contain floats
+ *
+ * The use of `table` rather than `block` is only necessary if using
+ * `::before` to contain the top-margins of child elements.
+ */
+
+.clearfix::before,
+.clearfix::after {
+  content: "";
+  display: table;
+}
+
+.clearfix::after {
+  clear: both;
+}
+
+/* ==========================================================================
+   EXAMPLE Media Queries for Responsive Design.
+   These examples override the primary ('mobile first') styles.
+   Modify as content requires.
+   ========================================================================== */
+
+@media only screen and (min-width: 35em) {
+  /* Style adjustments for viewports that meet the condition */
+}
+
+@media print,
+  (-webkit-min-device-pixel-ratio: 1.25),
+  (min-resolution: 1.25dppx),
+  (min-resolution: 120dpi) {
+  /* Style adjustments for high resolution devices */
+}
+
+/* ==========================================================================
+   Print styles.
+   Inlined to avoid the additional HTTP request:
+   https://www.phpied.com/delay-loading-your-print-css/
+   ========================================================================== */
+
+@media print {
+  *,
+  *::before,
+  *::after {
+    background: #fff !important;
+    color: #000 !important;
+    /* Black prints faster */
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  a,
+  a:visited {
+    text-decoration: underline;
+  }
+
+  a[href]::after {
+    content: " (" attr(href) ")";
+  }
+
+  abbr[title]::after {
+    content: " (" attr(title) ")";
+  }
+
+  /*
+   * Don't show links that are fragment identifiers,
+   * or use the `javascript:` pseudo protocol
+   */
+  a[href^="#"]::after,
+  a[href^="javascript:"]::after {
+    content: "";
+  }
+
+  pre {
+    white-space: pre-wrap !important;
+  }
+
+  pre,
+  blockquote {
+    border: 1px solid #999;
+    page-break-inside: avoid;
+  }
+
+  tr,
+  img {
+    page-break-inside: avoid;
+  }
+
+  p,
+  h2,
+  h3 {
+    orphans: 3;
+    widows: 3;
+  }
+
+  h2,
+  h3 {
+    page-break-after: avoid;
+  }
+}
+
+/* ==========================================================================
+   Portfolio theme overrides
+   ========================================================================== */
+
+:root {
+  --bg: #f4efe6;
+  --bg-soft: #fbf8f2;
+  --surface: rgba(255, 255, 255, 0.88);
+  --surface-strong: #ffffff;
+  --text: #171717;
+  --muted: #63584b;
+  --line: rgba(88, 66, 40, 0.14);
+  --shadow-lg: 0 24px 70px rgba(53, 40, 24, 0.15);
+  --shadow-md: 0 14px 36px rgba(53, 40, 24, 0.12);
+  --accent: #8f5b2e;
+  --accent-2: #2b6a4c;
+  --accent-3: #b48b57;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.85), transparent 26%),
+    radial-gradient(circle at top right, rgba(180, 139, 87, 0.18), transparent 22%),
+    linear-gradient(180deg, #f8f3eb 0%, var(--bg) 100%) !important;
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.28) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.35), transparent 82%);
+  opacity: 0.5;
+  z-index: 0;
+}
+
+body > * {
+  position: relative;
+  z-index: 1;
+}
+
+#topnav {
+  background: rgba(246, 240, 231, 0.78) !important;
+  border-bottom: 1px solid var(--line) !important;
+  box-shadow: 0 10px 30px rgba(36, 26, 15, 0.06);
+}
+
+#topnav::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(143, 91, 46, 0.35), transparent);
+  pointer-events: none;
+}
+
+.logo-circle {
+  box-shadow: 0 10px 24px rgba(45, 106, 79, 0.25);
+}
+
+.profile-photo {
+  width: 180px;
+  height: 240px;
+  display: block;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 22px;
+  box-shadow: 0 18px 42px rgba(28, 20, 10, 0.22);
+  border: 4px solid rgba(255, 255, 255, 0.32);
+  background: #fff;
+}
+
+.nav-btn,
+.btn-dark,
+.btn-outline,
+.btn-teal,
+.mail-btn,
+.doc-open,
+.doc-close {
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+.nav-btn:hover,
+.btn-dark:hover,
+.btn-outline:hover,
+.btn-teal:hover,
+.mail-btn:hover,
+.doc-open:hover,
+.doc-close:hover {
+  transform: translateY(-1px);
+}
+
+.nav-btn.active {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.mail-btn {
+  background: rgba(255, 255, 255, 0.48) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.page {
+  position: relative;
+  z-index: 1;
+}
+
+.hero {
+  padding-inline: clamp(18px, 4vw, 40px);
+}
+
+.hero-bg {
+  filter: saturate(1.04) contrast(1.02);
+}
+
+.hero-content {
+  animation: heroRise 680ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tag,
+.badge,
+.pill-outline {
+  letter-spacing: 0.02em;
+}
+
+.card,
+.card-hi,
+.quote-box,
+.acc-row,
+.doc-panel {
+  box-shadow: var(--shadow-md);
+}
+
+.card,
+.card-hi {
+  border: 1px solid rgba(91, 68, 38, 0.08);
+}
+
+.card:hover,
+.card-hi:hover,
+.acc-row:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+.btn-dark {
+  background: linear-gradient(135deg, #1e1e1e 0%, #3c342c 100%);
+  box-shadow: 0 14px 28px rgba(25, 18, 12, 0.22);
+}
+
+.btn-outline {
+  border-color: rgba(255, 255, 255, 0.46);
+}
+
+.btn-outline:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.btn-teal {
+  background: linear-gradient(135deg, #b7f3e8 0%, #91e0d3 100%);
+  box-shadow: 0 10px 24px rgba(43, 106, 76, 0.16);
+}
+
+.pill-outline {
+  background: rgba(255, 255, 255, 0.52);
+  backdrop-filter: blur(8px);
+}
+
+.quote-box {
+  border: 1px solid rgba(199, 125, 10, 0.14);
+}
+
+.doc-panel {
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+footer {
+  background:
+    linear-gradient(180deg, rgba(17, 17, 17, 0.97), rgba(10, 10, 10, 1)) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at top center, rgba(180, 139, 87, 0.16), transparent 32%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 42%);
+  pointer-events: none;
+}
+
+footer > * {
+  position: relative;
+  z-index: 1;
+}
+
+footer a {
+  color: #b2aba1 !important;
+}
+
+footer a:hover {
+  color: #fff !important;
+}
+
+/* Responsive overrides for inline grid styles */
+@media (max-width: 900px) {
+  #topnav {
+    padding-inline: 14px !important;
+    gap: 10px;
+  }
+
+  .nav-links {
+    gap: 2px;
+  }
+
+  .nav-btn {
+    padding-inline: 10px !important;
+  }
+
+  .hero {
+    min-height: auto;
+    padding-top: 96px;
+    padding-bottom: 96px;
+  }
+
+  .hero-content h1 {
+    text-wrap: balance;
+  }
+
+  .page section > div[style*="grid-template-columns:1fr 1fr"],
+  .page section > div[style*="grid-template-columns:repeat(3,1fr)"],
+  footer > div > div[style*="grid-template-columns:1fr 1fr 1fr"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  .page section p[style*="text-align:right"] {
+    text-align: left !important;
+  }
+
+  .quote-box {
+    padding: 28px 22px 22px;
+  }
+}
+
+@media (max-width: 640px) {
+  .page section {
+    padding-inline: 18px !important;
+  }
+
+  .card,
+  .card-hi,
+  .quote-box {
+    padding: 20px !important;
+  }
+
+  footer {
+    padding-inline: 18px !important;
+  }
+
+  .doc-panel {
+    width: 100%;
+    height: 92vh;
+  }
+}
